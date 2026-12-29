@@ -1,0 +1,19 @@
+# Build artifacts (legacy C/GTK)
+*.o
+*.obj
+*.exe
+/wise-timer
+wise-timer-*.rpm
+wise-timer.deb
+
+# Node / frontend
+node_modules/
+dist/
+
+# Tauri / Rust
+/src-tauri/target/
+/src-tauri/gen/schemas/
+
+# OS files
+.DS_Store
+Thumbs.db

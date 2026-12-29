@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wise Timer Pro — Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F6F4;
+      --ink: #1D2623;
+      --muted: #5B6965;
+      --focus: #3E7A63;
+      --surface: #FFFFFF;
+      --border: #D9E3DF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background: #EEF2F0;
+      color: var(--ink);
+      padding: 32px;
+    }
+    .page {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 32px;
+    }
+    .note {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .note strong { color: var(--ink); }
+    .shot {
+      background: linear-gradient(180deg, #F7FAF8 0%, #EDF2EF 100%);
+      border: 1px solid #DCE5E1;
+      border-radius: 28px;
+      padding: 40px;
+      overflow: hidden;
+    }
+    .shot-label {
+      margin: 0 0 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5F716B;
+    }
+    .frame-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    /* Desktop frame */
+    .desktop-frame {
+      width: 1280px;
+      max-width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #D6E0DC;
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(29, 38, 35, 0.10), 0 2px 8px rgba(29, 38, 35, 0.04);
+      overflow: hidden;
+    }
+    .desktop-top {
+      height: 44px;
+      background: #F4F7F6;
+      border-bottom: 1px solid #DCE5E1;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 8px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #C9D5D1; }
+    .desktop-title {
+      margin-left: 10px;
+      font-size: 12px;
+      color: #6A7874;
+      font-weight: 500;
+    }
+    .desktop-frame iframe {
+      display: block;
+      width: 1280px;
+      height: 860px;
+      border: 0;
+      background: #F6F8F7;
+      transform-origin: top left;
+    }
+    .desktop-scale {
+      width: 1280px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    /* Phone frame */
+    .phone {
+      width: 390px;
+      background: #1A1D1F;
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(20, 26, 24, 0.22), 0 2px 8px rgba(20, 26, 24, 0.10);
+      flex: none;
+    }
+    .phone-screen {
+      background: #F6F8F7;
+      border-radius: 34px;
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-screen iframe {
+      display: block;
+      width: 412px;
+      height: 860px;
+      border: 0;
+      transform: scale(0.888);
+      transform-origin: top left;
+      margin-bottom: -96px;
+      margin-right: -46px;
+      background: #F6F8F7;
+    }
+    .phone-clip {
+      width: 366px;
+      height: 780px;
+      overflow: hidden;
+      border-radius: 34px;
+    }
+
+    /* Combined shot */
+    .combined {
+      min-height: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 20px 10px;
+    }
+    .combined .desktop-frame { width: 1120px; }
+    .combined .desktop-scale { width: 1120px; }
+    .combined .desktop-frame iframe { width: 1280px; height: 820px; transform: scale(0.875); margin-bottom: -102px; margin-right: -160px; }
+    .combined .desktop-clip { width: 1120px; height: 718px; overflow: hidden; }
+
+    /* Single desktop shot */
+    .desktop-only .desktop-clip { width: 1280px; height: 860px; overflow: hidden; max-width: 100%; }
+
+    /* Mobile only */
+    .mobile-only { min-height: 920px; align-items: center; }
+
+    .caption {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: 13px;
+      color: #6A7874;
+    }
+
+    @media (max-width: 1400px) {
+      .combined { flex-direction: column; }
+      .combined .desktop-frame, .combined .desktop-scale, .combined .desktop-clip { width: 100%; }
+      .combined .desktop-frame iframe { transform: none; margin: 0; width: 100%; }
+      .combined .desktop-clip { height: 700px; }
+    }
+    @media (max-width: 900px) {
+      body { padding: 16px; }
+      .shot { padding: 20px; }
+      .desktop-frame iframe { width: 100%; transform: none; margin: 0; }
+      .desktop-clip { width: 100% !important; height: 640px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="note">
+      <strong>Composiciones para captura.</strong> Cada bloque muestra las apps reales (prototipos) enmarcadas para marketing. Puedes capturar cada sección como PNG desde tu navegador. No se incluyen textos promocionales, solo el producto.
+    </div>
+
+    <section class="shot">
+      <p class="shot-label">Desktop</p>
+      <div class="frame-wrap desktop-only">
+        <div class="desktop-scale">
+          <div class="desktop-frame">
+            <div class="desktop-top">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="desktop-title">Wise Timer Pro</span>
+            </div>
+            <div class="desktop-clip">
+              <iframe src="index.html" title="Wise Timer Pro desktop" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Versión desktop</p>
+    </section>
+
+    <section class="shot">
+      <p class="shot-label">Mobile</p>
+      <div class="frame-wrap mobile-only">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-clip">
+              <iframe src="index-mobile.html" title="Wise Timer Pro mobile" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Versión mobile (Android)</p>
+    </section>
+
+    <section class="shot">
+      <p class="shot-label">Desktop + Mobile</p>
+      <div class="frame-wrap combined">
+        <div class="desktop-scale">
+          <div class="desktop-frame">
+            <div class="desktop-top">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="desktop-title">Wise Timer Pro</span>
+            </div>
+            <div class="desktop-clip">
+              <iframe src="index.html" title="Wise Timer Pro desktop" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-clip">
+              <iframe src="index-mobile.html" title="Wise Timer Pro mobile" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Ambas versiones</p>
+    </section>
+  </div>
+</body>
+</html>

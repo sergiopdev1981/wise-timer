@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wise Timer Pro</title>
+  <meta name="description" content="Temporizadores por fases para trabajar con enfoque y descansos claros.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;display=swap" rel="stylesheet">
+  <script>if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))location.replace('./index-mobile.html');</script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="od-icon" style="--od-icon-size: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="7"></circle>
+              <path d="M12 10v3l2 1"></path>
+              <path d="M9 3h6"></path>
+              <path d="M12 3v3"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="brand-name">Wise Timer Pro</p>
+            <p class="brand-tag">Secuencias de enfoque, sin ruido</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="tray-pill" id="trayPill" aria-live="polite">
+            <span class="tray-dot" id="trayDot" aria-hidden="true"></span>
+            <span id="trayPillText">En segundo plano: inactivo</span>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Activar modo oscuro" aria-pressed="false" title="Cambiar tema">
+            <svg class="od-icon" id="themeIcon" style="--od-icon-size: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel list-panel" aria-labelledby="timersHeading">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Tus temporizadores</p>
+            <h1 class="panel-title" id="timersHeading" style="margin-top:8px;">Secuencias</h1>
+            <p class="panel-sub">Crea rutinas de trabajo y descanso. Elige una para ver su progreso con calma.</p>
+          </div>
+          <button type="button" class="btn-primary" id="newTimerBtn">
+            <svg class="od-icon" style="--od-icon-size: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+            <span>Nuevo temporizador</span>
+          </button>
+        </div>
+        <div class="list-filter-row">
+          <label class="field-label" for="tagFilter" style="margin:0; font-size:13px;">Categoría</label>
+          <select class="select-input list-filter-select" id="tagFilter">
+            <option value="all">Todas</option>
+          </select>
+        </div>
+        <div class="timer-list" id="timerList" aria-label="Lista de temporizadores">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="listEmpty" class="list-empty" hidden>
+          <p style="margin:0 0 6px; font-weight:600; color:var(--text);">No hay temporizadores todavía</p>
+          <p style="margin:0;">Crea uno nuevo para empezar una secuencia de enfoque y descanso.</p>
+        </div>
+        <div class="list-footer">
+          <button type="button" class="btn-quiet btn-sm" id="saveProfileBtn">Guardar perfil</button>
+          <button type="button" class="btn-quiet btn-sm" id="loadProfileBtn">Cargar perfil guardado</button>
+        </div>
+      </section>
+
+      <section class="panel detail-panel" aria-labelledby="detailTitle">
+        <div class="detail-header">
+          <div>
+            <p class="detail-kicker is-focus" id="detailKicker">
+              <span class="detail-kicker-dot" aria-hidden="true"></span>
+              <span id="detailKickerText">Enfoque en curso</span>
+            </p>
+            <h2 class="detail-title" id="detailTitle">Temporizador</h2>
+            <p class="detail-sub" id="detailSub">Fase 1 de 1</p>
+          </div>
+          <div class="detail-header-actions">
+            <button type="button" class="btn" id="editTimerBtn">
+              <svg class="od-icon" style="--od-icon-size: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+              <span>Editar secuencia</span>
+            </button>
+            <button type="button" class="btn-danger" id="deleteTimerBtn">
+              <svg class="od-icon" style="--od-icon-size: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18"></path>
+                <path d="M8 6V4h8v2"></path>
+                <path d="M7 6l1 13h8l1-13"></path>
+              </svg>
+              <span>Eliminar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="focus-wrap">
+          <div class="focus-main">
+            <p class="phase-label is-focus" id="phaseLabel">Trabajo</p>
+            <p class="time-display" id="timeDisplay">25:00</p>
+            <p class="time-context" id="timeContext">Listo para comenzar. Tu próxima pausa aparecerá aquí.</p>
+
+            <div class="progress-block">
+              <div class="progress-meta">
+                <span id="progressLabel">Progreso de la fase</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Progreso de la fase actual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button type="button" class="btn-primary" id="startPauseBtn">
+                <svg class="od-icon" id="startPauseIcon" style="--od-icon-size: 18px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5l11 7-11 7z"></path>
+                </svg>
+                <span id="startPauseText">Iniciar</span>
+              </button>
+              <button type="button" class="btn" id="resetBtn">
+                <svg class="od-icon" style="--od-icon-size: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+                  <path d="M3 4v5h5"></path>
+                </svg>
+                <span>Reiniciar</span>
+              </button>
+              <button type="button" class="btn-quiet" id="skipPhaseBtn" title="Saltar a la siguiente fase">Saltar fase</button>
+            </div>
+          </div>
+
+          <aside class="focus-side" aria-label="Resumen de la secuencia">
+            <p class="section-label">Resumen de la sesión</p>
+            <div class="summary-stats">
+              <div class="od-stat">
+                <p class="stat-label">Fase actual</p>
+                <p class="stat-value small" id="statPhase">Trabajo 1 de 1</p>
+              </div>
+              <div class="od-stat">
+                <p class="stat-label">Tiempo total</p>
+                <p class="stat-value small" id="statTotal">25 min</p>
+              </div>
+              <div class="od-stat">
+                <p class="stat-label">Completado</p>
+                <p class="stat-value small" id="statDone">0%</p>
+              </div>
+              <div class="od-stat">
+                <p class="stat-label">Siguiente</p>
+                <p class="stat-value small" id="statNext">—</p>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-text">
+                <p class="option-title" id="autoLabel">Continuar automáticamente</p>
+                <p class="option-desc" id="autoDesc">Al terminar una fase, la siguiente empieza sin interrumpirte.</p>
+              </div>
+              <label class="switch" aria-labelledby="autoLabel">
+                <input type="checkbox" id="autoContinueToggle" checked>
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="settings-card" aria-label="Configuración de avisos">
+              <p class="section-label">Avisos</p>
+              <div class="setting-row">
+                <div class="option-text">
+                  <p class="option-title" id="notifyStartLabel">Inicio de fase</p>
+                  <p class="option-desc">Avisar cuando comienza una nueva fase.</p>
+                </div>
+                <label class="switch" aria-labelledby="notifyStartLabel">
+                  <input type="checkbox" id="notifyStartToggle" checked>
+                  <span class="switch-ui" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="option-text">
+                  <p class="option-title" id="notifyWarnLabel">Aviso de 10 segundos</p>
+                  <p class="option-desc">Avisar cuando falten 10 segundos.</p>
+                </div>
+                <label class="switch" aria-labelledby="notifyWarnLabel">
+                  <input type="checkbox" id="notifyWarnToggle" checked>
+                  <span class="switch-ui" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="option-text">
+                  <p class="option-title" id="notifyEndLabel">Fin de secuencia</p>
+                  <p class="option-desc">Avisar al completar el temporizador.</p>
+                </div>
+                <label class="switch" aria-labelledby="notifyEndLabel">
+                  <input type="checkbox" id="notifyEndToggle" checked>
+                  <span class="switch-ui" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="option-text">
+                  <p class="option-title" id="soundLabel">Sonido suave</p>
+                  <p class="option-desc">Reproducir un tono breve junto al aviso (opcional).</p>
+                </div>
+                <label class="switch" aria-labelledby="soundLabel">
+                  <input type="checkbox" id="soundToggle">
+                  <span class="switch-ui" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="note-wrap">
+              <label class="field-label" for="sessionNoteInput">Nota de sesión</label>
+              <p class="field-hint" style="margin-bottom:8px;">Anota en qué estás trabajando. Se guardará al completar la secuencia.</p>
+              <textarea class="note-input" id="sessionNoteInput" rows="3" placeholder="Ej. Preparar la presentación del lunes"></textarea>
+              <p class="note-meta" id="noteMeta">La nota se guarda en este temporizador.</p>
+            </div>
+
+            <p class="kbd-hint" aria-label="Atajos de teclado">
+              Atajos: <span class="kbd">Espacio</span> iniciar/pausar · <span class="kbd">R</span> reiniciar · <span class="kbd">N</span> nuevo
+            </p>
+          </aside>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-header">
+            <p class="section-label">Línea de tiempo de fases</p>
+            <p class="timeline-hint" id="timelineHint">6 fases · 110 min en total</p>
+          </div>
+          <div class="timeline" id="timeline" aria-label="Fases de la secuencia">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="stats-wrap">
+          <div class="timeline-header">
+            <div>
+              <p class="section-label">Estadísticas de la semana</p>
+              <p class="timeline-hint" id="statsHint">Sesiones completadas en los últimos 7 días.</p>
+            </div>
+            <p class="stats-total" id="statsTotal">0 completadas</p>
+          </div>
+
+          <div class="goal-card">
+            <div class="goal-top">
+              <div>
+                <p class="goal-title">Objetivo semanal</p>
+                <p class="goal-sub" id="goalSub">Define cuántas sesiones quieres completar esta semana.</p>
+              </div>
+              <div class="goal-control">
+                <label class="goal-label" for="weeklyGoalInput">Meta</label>
+                <input class="text-input goal-input" id="weeklyGoalInput" type="number" min="1" max="50" step="1" value="5">
+              </div>
+            </div>
+            <div class="goal-progress-row">
+              <div class="progress-track goal-track" role="progressbar" aria-label="Progreso del objetivo semanal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalTrack">
+                <div class="progress-fill" id="goalFill" style="width:0%"></div>
+              </div>
+              <p class="goal-count" id="goalCount">0/5</p>
+            </div>
+          </div>
+
+          <div class="month-card">
+            <div>
+              <p class="section-label">Resumen mensual</p>
+              <p class="goal-title" style="margin-top:8px;" id="monthTitle">Este mes</p>
+              <p class="goal-sub" id="monthSub">Sesiones completadas en el mes actual.</p>
+            </div>
+            <div class="month-stats">
+              <div class="month-stat">
+                <p class="stat-label">Sesiones</p>
+                <p class="month-value" id="monthSessions">0</p>
+              </div>
+              <div class="month-stat">
+                <p class="stat-label">Minutos</p>
+                <p class="month-value" id="monthMinutes">0</p>
+              </div>
+              <div class="month-stat">
+                <p class="stat-label">Mejor día</p>
+                <p class="month-value small" id="monthBestDay">—</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stats-chart-card">
+              <div class="week-chart" id="weekChart" aria-label="Gráfico de sesiones completadas por día" role="img">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+            <div class="stats-recent-card">
+              <p class="stats-recent-title">Actividad reciente</p>
+              <div class="recent-list" id="recentList">
+                <!-- Rendered by JS -->
+              </div>
+              <p class="recent-empty" id="recentEmpty" hidden>Aún no hay sesiones completadas. Cuando termines una secuencia, aparecerá aquí.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="status-bar" id="statusBar" aria-live="polite">
+      <div class="status-bar-inner">
+        <div class="status-bar-left">
+          <span class="status-bar-state">
+            <span class="status-bar-dot" id="statusBarDot" aria-hidden="true"></span>
+            <span id="statusBarState">En espera</span>
+          </span>
+          <span class="status-bar-divider" aria-hidden="true"></span>
+          <p class="status-bar-text" id="statusBarText"><strong>Sin temporizador</strong> · Sin fase activa</p>
+        </div>
+        <div class="status-bar-right">
+          <span class="status-bar-meta" id="statusBarMeta">Auto-continuar: —</span>
+          <span class="status-bar-time" id="statusBarTime">--:--</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-area" id="toastArea" aria-live="polite" aria-atomic="false"></div>
+  </div>
+
+  <!-- Editor dialog -->
+  <dialog class="modal" id="editorDialog" aria-labelledby="editorTitle">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="editorTitle">Nuevo temporizador</h2>
+          <p class="modal-sub" id="editorSub">Define un nombre y arma la secuencia con bloques visuales o con texto rápido.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeEditorBtn" aria-label="Cerrar editor">
+          <svg class="od-icon" style="--od-icon-size: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12"></path>
+            <path d="M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div class="od-field">
+          <label class="field-label" for="timerNameInput">Nombre del temporizador</label>
+          <input class="text-input" id="timerNameInput" type="text" maxlength="60" placeholder="Ej. Mañana de enfoque" autocomplete="off">
+          <p class="field-error" id="nameError"></p>
+        </div>
+
+        <div class="od-field">
+          <label class="field-label" for="timerTagInput">Categoría / etiqueta</label>
+          <p class="field-hint">Organiza tus temporizadores por área. Puedes usar una sugerencia o escribir la tuya.</p>
+          <div class="template-row" style="margin-bottom:10px;" aria-label="Sugerencias de categoría">
+            <button type="button" class="template-btn tag-suggest" data-tag="Trabajo">Trabajo</button>
+            <button type="button" class="template-btn tag-suggest" data-tag="Estudio">Estudio</button>
+            <button type="button" class="template-btn tag-suggest" data-tag="Personal">Personal</button>
+            <button type="button" class="template-btn tag-suggest" data-tag="">Sin etiqueta</button>
+          </div>
+          <input class="text-input" id="timerTagInput" type="text" maxlength="24" placeholder="Ej. Trabajo" autocomplete="off">
+        </div>
+
+        <div class="builder">
+          <div class="builder-top">
+            <div>
+              <p class="builder-title">Secuencia de fases</p>
+              <p class="builder-sub">Agrega bloques de trabajo y descanso. Puedes ajustar la duración y el orden.</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="addWorkBtn">+ Trabajo</button>
+          </div>
+          <div class="template-row" aria-label="Plantillas rápidas">
+            <button type="button" class="template-btn" data-template="pomodoro">Pomodoro <span>25·5</span></button>
+            <button type="button" class="template-btn" data-template="52-17">52/17 <span>foco largo</span></button>
+            <button type="button" class="template-btn" data-template="repaso">Repaso corto <span>15·3</span></button>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+            <button type="button" class="btn-quiet btn-sm" id="addBreakBtn">+ Descanso</button>
+          </div>
+
+          <div class="phase-list" id="phaseList">
+            <!-- phase rows -->
+          </div>
+          <p class="field-error" id="phasesError"></p>
+
+          <div class="builder-footer">
+            <p class="builder-summary" id="builderSummary"><strong>0 fases</strong> · 0 min en total</p>
+          </div>
+
+          <div class="quick-input-wrap">
+            <label class="field-label" for="quickInput">Entrada rápida (opcional)</label>
+            <p class="field-hint">Usa números para minutos de trabajo y <strong>b</strong> para descanso. Ejemplo: <span style="font-variant-numeric:tabular-nums;">25, b5, 25, b5, 25, b15</span></p>
+            <div class="quick-row">
+              <div>
+                <input class="text-input" id="quickInput" type="text" placeholder="25, b5, 25, b5, 25, b15" autocomplete="off">
+                <p class="field-error" id="quickError"></p>
+              </div>
+              <button type="button" class="btn" id="applyQuickBtn">Aplicar texto</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelEditorBtn">Cancelar</button>
+        <button type="button" class="btn-primary" id="saveTimerBtn">Guardar temporizador</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>

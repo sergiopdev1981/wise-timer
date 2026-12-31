@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/Frontend-HTML%2FCSS%2FJS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/Backend-Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/Linux-Stable-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
-  <img src="https://img.shields.io/badge/Android-En%20desarrollo-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android en desarrollo">
+  <img src="https://img.shields.io/badge/Android-Beta%20(ARM64)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android beta">
   <img src="https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge" alt="MIT License">
 </p>
 
@@ -24,7 +24,7 @@
 
 ## Overview
 
-**Wise Timer Pro** es una app de escritorio (y base móvil en desarrollo) para ejecutar secuencias de tiempo como `25, b5, 25, b5, 25, b15`. Está pensada para foco/descanso, con controles simples, notificaciones y estadísticas locales.
+**Wise Timer Pro** es una app de escritorio y móvil (Android beta) para ejecutar secuencias de tiempo como `25, b5, 25, b5, 25, b15`. Está pensada para foco/descanso, con controles simples, notificaciones y estadísticas locales.
 
 ## Features
 
@@ -40,12 +40,10 @@
 
 ## Platform status
 
-> **Nota:** el soporte Android está en trabajo activo y todavía no está listo para uso general.
-
 | Platform | Status | Notes |
 |---|---|---|
 | Linux (Tauri v2) | Stable | App desktop funcional |
-| Android (Tauri v2) | En desarrollo | Base técnica y UI mobile en integración; aún no lista para uso diario |
+| Android (Tauri v2) | Beta | APK ARM64 funcional (probado en emulador). Pendiente: notificación persistente/segundo plano y permisos POST_NOTIFICATIONS en Android 13+ |
 
 ## Download / Install (Linux)
 
@@ -67,7 +65,7 @@ Artefactos generados en `src-tauri/target/release/bundle/`:
 Ejemplo en Fedora:
 
 ```bash
-sudo dnf install "./src-tauri/target/release/bundle/rpm/Wise Timer Pro-0.1.0-1.x86_64.rpm"
+sudo dnf install "./src-tauri/target/release/bundle/rpm/Wise Timer Pro-0.2.0-1.x86_64.rpm"
 ```
 
 ## Development
@@ -86,14 +84,23 @@ pnpm install
 pnpm tauri dev
 ```
 
-### Android (en desarrollo)
+### Android (beta)
 
 ```bash
 source "$HOME/.cargo/env"
+export ANDROID_HOME="$HOME/Android/Sdk"
 export NDK_HOME="$ANDROID_HOME/ndk/<version>"
-pnpm tauri android init
-pnpm tauri android build
+pnpm tauri android init   # solo la primera vez
+
+# APK debug (universal)
+pnpm tauri android build --apk --debug
+
+# APK release ARM64 (recomendado para celular)
+pnpm tauri android build --apk --target aarch64
 ```
+
+APK generado (release ARM64, sin firmar por defecto en release):
+`src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk`
 
 ## Privacy
 

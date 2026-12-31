@@ -9,7 +9,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Wise Timer Pro · Mobile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -336,7 +336,8 @@
     .content::-webkit-scrollbar { display: none; }
     .screen { display:none; }
     .screen.is-active { display:block; }
-    .section-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin: 10px 0 14px; }
+    .section-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin: 10px 0 14px; flex-wrap:wrap; }
+    .section-head > :last-child { flex-shrink:0; }
     .section-title { margin:0; font-size:20px; line-height:1.25; letter-spacing:-0.01em; }
     .section-sub { margin:4px 0 0; font-size:13px; color:var(--text-muted); line-height:1.6; }
     .section-label { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); margin:0; }
@@ -463,7 +464,7 @@
     .sheet[hidden] { display:none !important; }
     .sheet-panel {
       width:100%; max-height: calc(100% - 24px); background:var(--surface); border-radius:22px 22px 0 0; border:1px solid var(--border);
-      box-shadow: 0 -10px 30px rgba(0,0,0,0.12); overflow:auto; padding:16px 20px 24px;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.12); overflow-y:auto; overflow-x:hidden; padding:16px 20px calc(24px + env(safe-area-inset-bottom, 0px));
     }
     .sheet-handle { width:44px; height:5px; border-radius:999px; background:var(--border-strong); margin:2px auto 14px; }
     .sheet-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:16px; }
@@ -479,14 +480,15 @@
     .template-btn { min-height:38px; padding:8px 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
     .template-btn span { color:var(--text-muted); font-weight:500; }
     .phase-list { display:flex; flex-direction:column; gap:10px; }
-    .phase-row { display:grid; grid-template-columns:1fr 100px auto; gap:8px; align-items:end; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:12px; }
+    .phase-row { display:grid; grid-template-columns:minmax(0,1fr) 96px; gap:8px; align-items:end; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:12px; }
     .phase-row-label { display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px; }
-    .phase-row-actions { display:flex; gap:6px; justify-content:flex-end; padding-bottom:2px; }
+    .phase-row-actions { display:flex; gap:6px; justify-content:flex-start; padding-bottom:2px; grid-column: 1 / -1; }
+    .phase-row .select-input, .phase-row .num-input { width:100%; min-width:0; }
     .icon-btn-sm { width:40px; height:40px; min-width:40px; min-height:40px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text-muted); }
     .builder-footer { margin-top:12px; font-size:13px; color:var(--text-muted); }
     .quick-input-wrap { margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
-    .modal-actions { margin-top:20px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:10px; }
-    .modal-actions .btn, .modal-actions .btn-primary { flex:1; justify-content:center; }
+    .modal-actions { margin-top:20px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap; }
+    .modal-actions .btn, .modal-actions .btn-primary { flex:1 1 140px; justify-content:center; }
 
     /* Bottom nav */
     .bottom-nav {
@@ -518,6 +520,19 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+    }
+
+    /* Real device / app mode: remove presentation handset shell */
+    @media (max-width: 900px), (pointer: coarse) {
+      body { padding: 0; background: var(--bg); display: block; min-height: 100dvh; }
+      .phone-frame { width: 100%; height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; background: transparent; }
+      .phone-frame::before, .phone-frame::after, .hardware-button { display: none !important; }
+      .phone-screen { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+      .status-bar, .punch-hole, .gesture-indicator { display: none !important; }
+      .phone-content { padding-top: env(safe-area-inset-top, 0px); padding-bottom: 0; position: relative; height: 100dvh; }
+      .bottom-nav { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+      .toast-area { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+      .sheet-panel { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
     }
   </style>
 </head>
@@ -775,7 +790,7 @@
                   <div class="quick-input-wrap">
                     <label class="field-label" for="quickInput">Entrada rápida</label>
                     <p class="field-hint">Ejemplo: 25, b5, 25, b5, 25, b15</p>
-                    <div style="display:grid; grid-template-columns:1fr auto; gap:10px; align-items:start;">
+                    <div style="display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:start;">
                       <div>
                         <input class="text-input" id="quickInput" type="text" placeholder="25, b5, 25, b5, 25, b15">
                         <p class="field-error" id="quickError"></p>
@@ -1159,12 +1174,32 @@
     }
     function addPhase(type){ readDraftFromInputs(); editorState.draftPhases.push({type:type, minutes:type==='break'?5:25}); renderEditorPhases(); syncQuickFromDraft(); }
     function applyQuickText(){ readDraftFromInputs(); var parsed=parseSequenceText(quickInput.value); if(parsed.error){ quickError.textContent=parsed.error; return; } editorState.draftPhases=parsed.phases; quickError.textContent=''; renderEditorPhases(); syncQuickFromDraft(); }
-    function saveEditor(){
+    async function saveEditor(){
       readDraftFromInputs(); var name=String(timerNameInput.value||'').trim(); var ok=true;
       if(!name){ nameError.textContent='Escribe un nombre para identificar este temporizador.'; timerNameInput.classList.add('has-error'); ok=false; } else { nameError.textContent=''; timerNameInput.classList.remove('has-error'); }
       var phases=clonePhases(editorState.draftPhases); if(phases.length===0){ phasesError.textContent='Agrega al menos una fase.'; ok=false; } else { var bad=false; for(var i=0;i<phases.length;i++){ var m=Number(phases[i].minutes); if(!isFinite(m)||m<=0||m>600){ bad=true; break; } } if(bad){ phasesError.textContent='Cada fase debe durar entre 1 y 600 minutos.'; ok=false; } else { phasesError.textContent=''; } }
       if(!ok){ if(!name) timerNameInput.focus(); return; }
       var tag=String(timerTagInput.value||'').trim();
+      var payload = { name:name, tag:tag, phases:phases, autoContinue:true };
+
+      if(isTauri()){
+        try {
+          if(editorState.editingId){
+            var existing=findTimer(editorState.editingId);
+            payload.autoContinue = existing ? !!existing.autoContinue : true;
+            await tauriInvoke('timer_update', { id: editorState.editingId, payload: payload });
+            showToast('Temporizador actualizado','La secuencia se guardó y se reinició.','done');
+          } else {
+            await tauriInvoke('timer_create', { payload: payload });
+            showToast('Temporizador creado','"'+name+'" ya está listo.','focus');
+          }
+          closeEditor();
+        } catch(e){
+          phasesError.textContent = 'No se pudo guardar: ' + String(e && e.message ? e.message : e);
+        }
+        return;
+      }
+
       if(editorState.editingId){ var t=findTimer(editorState.editingId); if(t){ t.name=name; t.tag=tag; t.phases=phases; t.currentPhaseIndex=0; t.totalSecondsForPhase=phaseTotalSeconds(t,0); t.remainingSeconds=t.totalSecondsForPhase; t.status='idle'; t.warned10=false; if(typeof t.note!=='string') t.note=''; showToast('Temporizador actualizado','La secuencia se guardó y se reinició.','done'); } }
       else { var newTimer={id:uid(),name:name,tag:tag,phases:phases,autoContinue:true,currentPhaseIndex:0,remainingSeconds:Math.max(1,Math.round(phases[0].minutes*60)),status:'idle',totalSecondsForPhase:Math.max(1,Math.round(phases[0].minutes*60)),warned10:false,note:''}; state.timers.unshift(newTimer); state.selectedTimerId=newTimer.id; showToast('Temporizador creado','"'+name+'" ya está listo.','focus'); }
       closeEditor(); renderAll(); ensureTicking();

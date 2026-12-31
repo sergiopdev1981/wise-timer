@@ -5,6 +5,8 @@
 /wise-timer
 wise-timer-*.rpm
 wise-timer.deb
+*.apk
+*.aab
 
 # Node / frontend
 node_modules/

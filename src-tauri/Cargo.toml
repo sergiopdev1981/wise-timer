@@ -1,6 +1,6 @@
 [package]
 name = "wise-timer"
-version = "0.1.0"
+version = "0.2.0"
 description = "Wise Timer Pro - desktop timer sequences app"
 authors = ["sergiopdev1981"]
 edition = "2024"
